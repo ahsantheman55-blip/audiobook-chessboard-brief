@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audiobook Chessboard, a pure audio-only chess audiobook, build brief for Codex</title>
+  <style>
+    body {
+      margin: 0 auto;
+      max-width: 44rem;
+      padding: 1.5rem 1.25rem 3rem;
+      background: #f6f0e4;
+      color: #1c1612;
+      font-family: Georgia, "Palatino Linotype", Palatino, "Times New Roman", serif;
+      font-size: 1.125rem;
+      line-height: 1.7;
+    }
+    h1, h2, h3 { color: #3b2218; line-height: 1.3; }
+    h1 { font-size: 2rem; margin: 0 0 0.75rem; }
+    h2 { font-size: 1.5rem; margin: 2.2rem 0 0.75rem; padding-top: 0.6rem; border-top: 1px solid #c4b59a; }
+    h3 { font-size: 1.2rem; margin: 1.4rem 0 0.4rem; }
+    p, ul, ol { margin: 0 0 1rem; }
+    ul, ol { padding-left: 1.25rem; }
+    li { margin: 0.4rem 0; }
+    label { display: block; margin: 0 0 0.4rem; }
+    textarea#brief-box {
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 16rem;
+      margin: 0 0 1.5rem;
+      padding: 0.75rem;
+      border: 2px solid #3b2218;
+      border-radius: 0.25rem;
+      background: #fffdf8;
+      color: #1c1612;
+      font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+    button.copy-btn {
+      display: block;
+      width: 100%;
+      margin: 1rem 0;
+      padding: 1rem 1.25rem;
+      border: 3px solid #1c1612;
+      border-radius: 0.4rem;
+      background: #6b2a1f;
+      color: #fffdf8;
+      font-family: inherit;
+      font-size: 1.35rem;
+      font-weight: bold;
+      line-height: 1.3;
+      cursor: pointer;
+    }
+    button.copy-btn:focus {
+      outline: 3px solid #1c1612;
+      outline-offset: 3px;
+    }
+    button.copy-btn:hover { background: #4e1e16; }
+    #copy-status {
+      min-height: 1.7em;
+      margin: 0.25rem 0 0.5rem;
+      font-weight: bold;
+    }
+    #copy-fallback {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: pre;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Audiobook Chessboard: a pure audio-only chess audiobook and listening game, build brief for Codex</h1>
+  <p>This is a paste-ready build brief for Ahsan's Audiobook Chessboard. It describes a chess audiobook that is followed entirely by ear, with no screen board and no spoken labels by default. Read the short Features list below, then go to the Ready to paste heading. Tap Copy whole brief to put the whole brief on the clipboard, and paste it into Grok build mode, Codex or ChatGPT. If you prefer, you can also select all in the text box and copy it yourself.</p>
+  <p>An honest note: this page has not been tested on a real iPhone with VoiceOver. It uses plain headings, real buttons and one polite status message, but please say if anything is awkward to use.</p>
+
+  <h2 id="features-heading">Features</h2>
+  <ul>
+    <li>Pure non-verbal audio by default, with no speech labels at all, no screen board and no board graphic, playable by ear while resting or sleeping.</li>
+    <li>A fixed starting-position cadence, so the opening moves are never ambiguous.</li>
+    <li>Six piece footstep timbres and two move-bracketing earcons, still open for Ahsan to choose, with swappable starter sounds and a preview panel.</li>
+    <li>Four quadrant narrators anchored at the guardian squares b2, e2, b7 and e7, with smooth handovers and a rotation rule.</li>
+    <li>A mono-friendly ocean swell battle map that works on a single speaker, with half-board, quadrant and file-level directionality.</li>
+    <li>Corner textures: a1 low rumbling undertow and a8 higher crystalline sparkle are confirmed; h1 and h8 are still open.</li>
+    <li>Transition sounds: a sand-splash before a wing attack, a low thunder rumble on return to the centre, tree-leaf rustle toward e1 for White and a soft heartbeat-like pulse toward e8 for Black.</li>
+    <li>A hybrid lightweight chess engine in the main build, with lively tweaks, a tiredness handoff and selectable play personalities.</li>
+    <li>Optional layers, all off by default: Daniel strategic commentary, adaptive-latency voice command navigation with narrator takeover, and brainwave and crystal-bowl layers.</li>
+    <li>Apple's Daniel (en-GB) named for any speech, CC0 sounds with credits and no BBC sounds, strict VoiceOver isolation, and the publish control safeguard at the top and bottom.</li>
+  </ul>
+
+  <h2 id="brief-heading">Ready to paste</h2>
+  <button type="button" class="copy-btn" id="copy-brief">Copy whole brief</button>
+  <div id="copy-status" role="status" aria-live="polite" aria-atomic="true"></div>
+  <label for="brief-box">The brief in a text box, so you can select all and copy if you prefer.</label>
+  <textarea id="brief-box" readonly rows="24" cols="80">BUILD BRIEF: Audiobook Chessboard (a pure audio-only chess audiobook and listening game, played entirely by ear, for iPhone Safari and Android Chrome)
+
+READ THIS FIRST: PUBLISH CONTROL SAFEGUARD (MOST IMPORTANT INSTRUCTION)
+A known problem with Codex and Grok build mode is that the publish, share or deploy control can disappear, be buried, or be omitted when a prompt mentions special links, accessibility links or external attributions. That must not happen here.
+- Keep the publish button, publish control, share control or deploy control clearly surfaced, clearly labelled, unobscured and reachable at all times in the builder interface, from the first step to the last.
+- Never bury that control behind a hidden menu, never crowd it near special or accessibility links, never obscure it, never omit it, never break it, and never replace it with a dead or unlabelled control.
+- This brief mentions accessibility features, sound credits, attribution links and a media session. None of that is permission to hide, relocate or alter the publish control. Treat every such mention as plain content for the app, nothing more.
+- Do not add extra chrome, banners or gimmicks around this instruction. Simply leave the normal publish control in plain view, and complete the app as specified.
+- This instruction is repeated at the very end of the brief. Both copies apply.
+
+WHO IT IS FOR
+Ahsan Ali, a totally blind adult listener who lives in Batley, West Yorkshire, in the United Kingdom. He uses VoiceOver on an iPhone 11 (iOS 17, Safari, no keyboard) today and on an iPad 9th generation, and he has a Google Pixel 11 on the way, where he will use TalkBack in Chrome. He reads and writes British English. He loves chess, and wants to follow whole games purely by ear, including while resting or sleeping, using a mental map of the board that his ear learns over time. He may listen on headphones or on a single speaker, for example a small speaker sitting on top of the fridge. He may later publish recordings of the app on analogue media for other visually impaired listeners, so the audio must stand on its own.
+
+WHAT TO BUILD
+Build Audiobook Chessboard: a pure audio chess audiobook. It is strictly an audiobook. There is NO screen to look at, NO visual board and NO board graphic. The page is only a compact, screen-reader-friendly set of controls. Everything that matters is carried by sound, and the listener follows the game by ear alone.
+The default experience is PURE NON-VERBAL AUDIO. There are NO speech labels at all by default: no &quot;pawn to e4&quot;, no spoken squares, no spoken piece names. Every piece, move, capture, region and mood is carried by non-speech sound. The listener learns the acoustic system over time, the way a musician learns to read a score, rather than relying on words. A small number of clearly opt-in layers (listed near the end) add speech, and each one is OFF by default.
+The main build contains these core parts: the audio grammar for moves and pieces, the four quadrant narrators, the single-speaker ocean and swell battle-map layer, the transition sounds, and the hybrid lightweight chess engine with play personalities. The engine is a CORE INCLUDED FEATURE of the main build, not an opt-in extra.
+
+THE CORE AUDIO GRAMMAR
+1. STARTING-POSITION RESET CADENCE
+- A fixed, predictable acoustic cadence plays before the first move of every game, and can be replayed on demand with one button. It lays out the starting position in the same fixed order every time, so that the opening moves are never ambiguous and the listener never has to guess where the pieces begin.
+- Keep it short, calm and identical each time. It uses the same piece footstep timbres and quadrant narrator sounds described below, so that the cadence itself teaches the sound of each piece and each sector of the board.
+- Also offer a short &quot;re-anchor&quot; cadence that restates the current position the same way, by sound only, for use mid-game.
+
+2. PIECE FOOTSTEP TIMBRES (SIX, STILL OPEN FOR AHSAN TO CHOOSE)
+- Each piece moves with its own distinctive footstep timbre, so the listener knows at once which piece moved: Pawn, Knight, Bishop, Rook, Queen and King. These are footsteps, not speech and not spearcons.
+- IMPORTANT: Ahsan has NOT yet chosen these six timbres. Do not pretend he has finalised them. Provide clean, clearly different, easily swappable STARTER timbres for all six pieces, built with Web Audio synthesis (or real CC0 recordings where they suit), and keep them in one simple data table in the code so each can be replaced in a moment.
+- Add a Tuning and Preview section on the page: a compact group of buttons that plays each piece&#x27;s footstep on its own, lets Ahsan swap the starter timbre for another candidate, and lets him save his chosen set. Label each button plainly, for example &quot;Preview Knight footstep&quot;.
+- Suggested starting points the builder may use, all open to change: a light, quick tap for the Pawn, a springing double step for the Knight, a smooth gliding step for the Bishop, a heavy, straight, grounded tread for the Rook, a rich, sweeping, resonant step for the Queen, and a slow, weighty, deliberate step for the King. These are only suggestions.
+- The step should also carry distance in a simple way, for example a longer movement gives a longer or more repeated footstep pattern, so the listener hears how far the piece travelled. Keep that rule consistent and document it on the page.
+
+3. MOVE-BRACKETING EARCONS (TWO, STILL OPEN FOR AHSAN TO CHOOSE)
+- Two short earcons bracket every move: a START-of-move earcon and an END-of-move earcon. They are non-speech sounds, and they are deliberately separate from spearcons (which are speech-based and are NOT used in the default mode).
+- Again, Ahsan has NOT yet chosen these. Provide clean, clearly different, easily swappable starter earcons, with the same Tuning and Preview panel (&quot;Preview start-of-move earcon&quot;, &quot;Preview end-of-move earcon&quot;), and make them easy to replace.
+- The listener hears: start earcon, the piece footstep, then the end earcon. Keep the brackets short and unobtrusive so a long game is restful, not tiring.
+
+4. SUBTLE SECONDARY BATTLE TONES (ALSO OPEN TO REFINE BY EAR)
+- Add subtle, low-level secondary tones that carry extra battle information: one for check, one for a capture and one for a threat.
+- Ahsan will define and refine the exact meaning of each by ear as he trains. Provide sensible, quiet starter tones, put them in the same Tuning and Preview panel, make them swappable, and keep them well below the footsteps and earcons in level so they never compete with them.
+
+5. FOUR QUADRANT NARRATORS (ANCHORED AT THE GUARDIAN SQUARES)
+- The board is divided into four quadrants: files A to D and E to H, and ranks 1 to 4 and 5 to 8. There is one virtual narrator per quadrant, each with its own distinct, non-speech sound identity (starter sounds, open to Ahsan&#x27;s later choice, in the same preview panel).
+- Each narrator is anchored at one of Ahsan&#x27;s four confirmed guardian squares, and its sound radiates from that square across its sector of the board:
+  - b2 guards White&#x27;s queenside. Paired with the low rumbling undertow texture (a1 corner).
+  - e2 guards White&#x27;s kingside.
+  - b7 guards Black&#x27;s queenside.
+  - e7 guards Black&#x27;s kingside. Paired with the higher crystalline sparkle texture (a8 corner).
+- These four squares (b2, e2, b7, e7) are the final, confirmed set. Do not substitute others.
+- When a move crosses from one quadrant to another, the narrators hand over to each other smoothly, with a short crossfade and no gap or jolt, so the listener hears the action pass from one sector to the next.
+- For central or cross-quadrant action, narrators may compete. Use a rotation rule: a narrator who was sidelined on one handover gets priority on the next, so that no narrator is neglected for long.
+- On a single speaker, the narrators are told apart by timbre and texture, never by left and right panning (see the mono requirement below).
+
+THE OCEAN AND SWELL BATTLE-MAP LAYER (SINGLE-SPEAKER SPATIAL AID)
+A synthesised ocean swell flows beneath the game as a spatial and tension aid, rising toward the side of the board where the action is.
+1. MONO AND SINGLE-SPEAKER REQUIREMENT
+- This layer must work cleanly on a single mono speaker, such as a speaker sitting on top of a fridge, where left and right stereo panning does not exist. Spatial identity must come from TIMBRE and TEXTURE, never from stereo panning. Build and test the mix in mono. It may sound fuller on headphones, but nothing may depend on stereo.
+- The whole layer stays SUBTLE. It must never compete with the piece footsteps or the move-bracketing earcons, which always sit on top. Give the layer its own volume slider and a duck-under-footsteps behaviour.
+
+2. DIRECTIONALITY ACROSS THREE SCALES
+- Broad half-board swell: the swell leans toward whichever half of the board holds the action, queenside or kingside, White&#x27;s side or Black&#x27;s side, using a change in texture and tone rather than panning.
+- Quadrant pulse: a gentle pulse, in the sound of the relevant quadrant narrator, marks which quadrant is active.
+- File-level harmonic shift: a subtle harmonic shift tracks the file the action is on, so the listener can feel the action travel across the board from the A file to the H file.
+
+3. TEMPO AND TENSION RESPONSE
+- In slow, quiet positions, the water is calm, with gentle ripples at around one move every ten seconds.
+- In hot tactical positions, the water texture becomes more active and busier. It eases back again when the position calms.
+
+4. CORNER TEXTURES
+- a1 corner (White&#x27;s queenside): a low rumbling undertow. CONFIRMED by Ahsan. Paired with the b2 guardian square.
+- a8 corner: a higher crystalline sparkle. CONFIRMED by Ahsan. Paired with the e7 guardian square. A gentle notation note for the builder to keep in the on-page notes: in standard chess notation, Black&#x27;s king starts on e8, which makes h8 Black&#x27;s kingside corner and a8 Black&#x27;s queenside corner. Ahsan has placed the sparkle on a8. Build it on a8 as confirmed, but make the corner assignment a single setting in the code, so that it can move to h8 with one change if Ahsan later prefers that.
+- h1 corner (White&#x27;s kingside): a mid-range hollow resonance. STILL OPEN. Treat this as a starter suggestion that Ahsan can change.
+- h8 corner (Black&#x27;s kingside): a soft percussive splash, or alternatively a crystalline sparkle. STILL OPEN. Provide the soft percussive splash as the starter, with the sparkle available as a swap in the preview panel, and do not present either as final.
+- Make all four corner textures previewable and swappable in the Tuning and Preview panel.
+
+5. TRANSITION SOUNDS
+- Wing-attack precursor: a sand-splash sound, layered on top of the swell that is already leaning that way, played just before action shifts from the centre toward a wing (queenside or kingside). It signals that play is leaving the centre for a flank attack. It is crisp and outward-moving.
+- Centre-return marker: a low synthesised thunder rumble, played when action returns from the wings to the middle of the board. It is heavy and grounded.
+- Side-split homeward-flow markers: signals for action flowing back toward the home ranks, split by side so that the listener hears at once which back rank the play is heading for:
+  - Toward e1, for White: synthesised tree-leaf rustling.
+  - Toward e8, for Black: a soft, slow, heartbeat-like pulse that fades toward the back rank.
+  - Ahsan can swap this pairing later if he prefers the reverse, so keep the assignment in one setting.
+- All three transition sounds, and the two homeward markers in particular, must stay clearly distinguishable from each other on a single mono speaker: the centre thunder is low and heavy, the wing sand-splash is crisp and outward, the leaf rustle is airy and papery, and the heartbeat pulse is soft and rhythmic. Keep every one of them subtle beneath the footsteps and the move-bracketing earcons.
+
+THE HYBRID LIGHTWEIGHT CHESS ENGINE AND PLAY PERSONALITIES (CORE INCLUDED FEATURE, IN THE MAIN BUILD, NOT OPT-IN)
+The engine is part of the main build from the start. It is not an optional layer and not a future idea.
+- Shared control: the game is controlled half by a lightweight chess engine and half by Ahsan, so the game keeps flowing naturally. Use a small, lightweight engine that runs entirely in the browser (for example a compact JavaScript engine of the builder&#x27;s choice with a permissive licence, credited in the page) so it works offline and on a phone.
+- Lively play: when a position would otherwise be dull, the engine may give it a small, gentle tweak (for example preferring a more active but sound move) to keep the game interesting. Keep the tweaks sensible and never nonsensical.
+- Tiredness handoff: when Ahsan is tired, the engine takes over fully and plays both sides, so the game carries on as an audiobook. When he is rested, he takes control back. Provide one clearly labelled control for this, for example &quot;Engine takes over&quot; and &quot;I will play now&quot;.
+- Selectable play personalities, in a compact list of radio buttons or a select control, covering both simple tendencies and psychological quirks. Include at least: a &quot;Plays on the c-file&quot; style that prefers to attack on the c-file, and an &quot;Always swaps bishops for knights&quot; quirk. Add two or three more of the builder&#x27;s own, clearly described in plain words. Personalities change the engine&#x27;s choices only, never the sound grammar.
+- A &quot;No personality&quot; option must always exist and be the default.
+
+CLEARLY SCOPED OPT-IN LAYERS (ALL OFF BY DEFAULT)
+These layers sit on top of the pure non-verbal default. Each has its own switch, each is OFF by default, and none may interfere with or break the pure non-verbal audiobook when switched off.
+1. OPTIONAL STRATEGIC COMMENTARY LAYER (DANIEL)
+- When switched on, a commentator voice, provisionally named Daniel (after Ahsan&#x27;s suggestion, and open to change), delivers very brief remarks at moments of tactical or strategic significance, such as an impending attack or combination. An example is the single word &quot;watch&quot;.
+- Each remark is preceded by a wordless warning earcon: a soft, rising, held-breath tone, so that the listener is never surprised by speech.
+- This is a deliberate, small and strictly opt-in exception to the no-speech rule. Ahsan has not yet decided whether he wants it, so it must be easy to leave off. Do not invent long commentary scripts: keep lines to a few short, plain words.
+2. OPTIONAL ADAPTIVE-LATENCY VOICE COMMAND NAVIGATION
+- A push-to-listen voice command layer, never listening by default. Use the browser&#x27;s speech recognition where it is available, and say plainly on the page where it is not (it is limited on iPhone Safari), and always give a button-based backup so nothing depends on voice.
+- Adaptive latency: the system responds snappily when the position is tactically hot, and in a more relaxed way when the position is quiet.
+- Lost-player recovery: if Ahsan loses his place, he can ask to be repositioned, and the current board state is re-anchored using the re-anchor cadence.
+- Rewind: he can go back a single move, or several moves, by voice.
+- Board navigation by voice: he can ask to move around the board and the game.
+- Narrator embodiment and takeover: he can step into the role of one of the quadrant narrators, taking over in a hot zone with his own voice, and may hustle another narrator aside to claim the zone, with the displaced narrator&#x27;s sound stepping back. (Ahsan joked about compensating the displaced narrator with a packet of cigarettes. That is a joke, not a requirement.)
+- STRICT VOICEOVER ISOLATION: while voice command play is active, the app must stay strictly isolated from VoiceOver, with no clashes in audio or focus. Use zero naughty VoiceOver tricks (see below). Keep this layer separate and clearly scoped, so the core build works fully without it.
+3. OPTIONAL BRAINWAVE AND CRYSTAL-BOWL MEDITATION LAYERS
+- For resting and sleeping, offer optional brainwave and crystal-bowl layers, each with its own slider and each OFF by default. Zero voices and zero hidden subliminals or hidden audio of any kind: everything audible is listed in the app and has a slider. Keep them subtle and clearly separate from the chess sounds.
+- If a brainwave layer is offered, add a plain, honest note that stereo headphones are needed for any binaural effect, and that the evidence for brainwave entrainment is mixed, so it is offered as a calming texture, not a treatment.
+
+HOUSE AUDIO, ACCESSIBILITY AND PLATFORM STANDARDS
+- Sound sources: prefer real CC0 or Creative Commons recordings, with full credits shown on the page, and always add a Web Audio synthesis fallback so the app works offline and nothing breaks if a file is missing. Do NOT use any BBC sounds. Do not use anything with an unclear licence.
+- Voice, for the optional speech only: use the Web Speech API. Select Apple&#x27;s voice whose name is &quot;Daniel&quot; with language en-GB. Hardcode that name in the code. If Daniel is not present (for example on the Google Pixel 11), fall back gracefully to any en-GB voice, then to the device default, and say on the page which voice is in use. Never download or redistribute Apple&#x27;s voice.
+- Reliable iOS Safari speech: chunk every utterance to 200 characters or fewer, split at sentence and clause boundaries; speak exactly one utterance at a time; use a watchdog timer that advances if onend never fires; unlock audio with a Play button tap on first use; keep one aria-live=&quot;polite&quot; region for status; and use zero naughty VoiceOver tricks (no forced focus moves, no role or aria hacks to talk over the screen reader, no hidden live regions that duplicate what is being heard).
+- Nothing plays automatically on load. The first sound always follows a tap on Play.
+- Media Session: set metadata (title, artist &quot;Audiobook Chessboard&quot;, game name) and wire Play, Pause, Stop, previous and next, so lock-screen and headphone controls work. Be honest in the page text about iOS: Safari may suspend Web Audio or speech when the screen locks, and the Web Speech API in particular may stop with the screen off. Mitigate by routing the Web Audio output into a MediaStreamAudioDestinationNode that feeds a normal audio element, test it, and say plainly on the page that the non-speech sound is the most reliable for a locked screen, and that any optional speech may pause when the screen locks on iPhone. Offer an optional &quot;Keep screen awake&quot; switch using the Screen Wake Lock API where it is supported, off by default.
+- Page structure: one main page with a real h1, a &quot;Skip to playback&quot; link right after it, and clear semantic h2 sections in this order: Start and Safety, Playback, Game and Engine, Play Personalities, Sound Tuning and Preview (footsteps, earcons, battle tones, corner textures, narrators), Ocean and Swell Layer, Optional Layers (Daniel commentary, voice commands, meditation layers), Sleep Timer, Settings, Credits and About.
+- Compact, small buttons grouped under clear headings, so that VoiceOver users have minimal scrolling and minimal swiping. Real buttons, real labels, real sliders and real checkboxes or switches, native controls wherever possible, large enough tap targets, high contrast, plain labels, no hover-only content and no automatic focus movement.
+- STRICT VOICEOVER ISOLATION during active listening and voice-command play: once play has started, the app must not move focus, must not announce anything over the audio except through the single polite live region (used sparingly), and must not fight VoiceOver for audio. Keep all live audio independent of VoiceOver&#x27;s control path.
+- Save the game, the engine settings, the chosen personality and all sound choices in localStorage, and offer &quot;Resume where I left off&quot;.
+- Offer a sleep timer with a gentle fade-out, because the app is meant to be followed while resting or sleeping.
+- Use a dark, calm, high-contrast theme with a light option, for low visual stimulation. No flashing and no moving animations. Remember there is no board graphic of any kind.
+- Design and test first for iPhone 11 with VoiceOver in Safari, then iPad 9th generation, then Pixel 11 with TalkBack in Chrome. On Android Chrome the British English fallback voice is used in place of Daniel.
+- Plain British English throughout. No em dashes anywhere in the brief prose, the page text or any spoken text. No markdown tables anywhere.
+- Add a short note in the About section that Ahsan may later publish recordings of the app on analogue media for visually impaired listeners.
+- The publish control remains clearly surfaced and unobscured in the builder at all times (see the safeguard).
+
+WHAT IS STILL OPEN FOR AHSAN TO CHOOSE
+Make this list visible in the About section, so nothing is mistaken for final:
+- The six piece footstep timbres.
+- The two move-bracketing earcons.
+- The secondary battle tones for check, capture and threat.
+- The h1 corner texture (hollow resonance is a suggestion) and the h8 corner texture (soft percussive splash or crystalline sparkle are suggestions).
+- The four quadrant narrator sounds (starter sounds only).
+- Whether to switch on the Daniel commentary layer.
+Confirmed and not to be changed without Ahsan: the guardian squares b2, e2, b7 and e7; the a1 low rumbling undertow; the a8 higher crystalline sparkle; the wing-attack sand-splash; the centre-return thunder; the leaf rustle toward e1 for White; the heartbeat-like pulse toward e8 for Black; and the engine as a core included feature.
+
+CHECKLIST TO CONFIRM BEFORE FINISHING
+- Pure non-verbal audio by default, with no speech labels at all, no screen board and no board graphic. Playable purely by ear, including while resting or sleeping.
+- A fixed starting-position reset cadence, replayable on demand, plus a re-anchor cadence.
+- Six swappable starter footstep timbres and two swappable move-bracketing earcons, clearly flagged as still open for Ahsan, with a Tuning and Preview panel.
+- Subtle secondary tones for check, capture and threat, swappable and quiet.
+- Four quadrant narrators anchored at b2, e2, b7 and e7, with smooth handovers, competition for central action and sidelined-narrator priority rotation.
+- The ocean and swell layer works cleanly in mono on a single speaker, with timbre and texture instead of panning, and stays subtle beneath footsteps and earcons.
+- Directionality works at three scales: broad half-board swell, quadrant pulse and file-level harmonic shift, with tempo and tension response.
+- Corner textures: a1 low rumbling undertow (confirmed), a8 higher crystalline sparkle (confirmed, with the e8 and h8 notation note and a one-line setting), h1 hollow resonance (open) and h8 soft percussive splash or sparkle (open).
+- Wing-attack sand-splash, centre-return thunder, leaf rustle toward e1 for White and soft fading heartbeat pulse toward e8 for Black, all distinguishable from each other.
+- The hybrid lightweight engine is in the main build, with shared control, lively tweaks, the tiredness handoff and selectable personalities including the c-file attacker and the bishops-for-knights swapper.
+- The Daniel commentary layer, the adaptive-latency voice navigation (with lost-player recovery, rewind, board navigation by voice and narrator takeover) and the brainwave and crystal-bowl layers are all opt-in and OFF by default, with strict VoiceOver isolation during voice-command play.
+- Apple&#x27;s Daniel by name with the en-GB fallback, speech chunks of 200 characters or fewer, one utterance at a time, a watchdog, a Play-tap audio unlock, a single polite aria-live region, and honest Media Session and lock-screen notes.
+- Real CC0 or Creative Commons sounds with credits (no BBC sounds), with Web Audio fallbacks.
+- Compact, small, well-grouped buttons under clear headings, with minimal scrolling.
+- Plain British English, no em dashes, no markdown tables.
+- The publish control is clearly surfaced and unobscured in the builder, and has not been buried near the special or accessibility links.
+- Be honest in your final message to Ahsan about anything not tested on a real iPhone with VoiceOver.
+
+FINAL REMINDER: PUBLISH CONTROL SAFEGUARD
+Before you finish, check once more. Keep the publish button, publish control, share control or deploy control clearly surfaced, clearly labelled, unobscured and reachable at all times in the builder. Never bury it, hide it, crowd it near special or accessibility links, omit it or break it, and do not let any wording in this brief about accessibility links, special links, credits, attributions, source links or the media session cause you to move or hide it. Complete the app as specified and leave the normal publish control plain to see. Both copies of this instruction, the one at the very top and this one at the very bottom, apply.</textarea>
+
+  <button type="button" class="copy-btn" id="copy-again">Copy again</button>
+
+  <h2>Related briefs</h2>
+  <p>Other briefs in the same house style: <a href="https://ahsantheman55-blip.github.io/hypnotic-meditation-brief/">Hypnotic Meditation</a> and <a href="https://ahsantheman55-blip.github.io/the-telescope-brief/">The Telescope</a>. Back to <a href="https://ahsantheman55-blip.github.io/ahsan-apps/">Ahsan&#x27;s App Hub</a>.</p>
+  <textarea id="copy-fallback" aria-hidden="true" tabindex="-1"></textarea>
+
+  <script>
+  (function () {
+    var COPIED = 'Brief copied. Now paste it into Grok build mode or Codex.';
+    var statusEl = document.getElementById("copy-status");
+    var box = document.getElementById("brief-box");
+    var hidden = document.getElementById("copy-fallback");
+    var announceTimer;
+
+    function announce(msg) {
+      statusEl.textContent = "";
+      if (announceTimer) clearTimeout(announceTimer);
+      announceTimer = setTimeout(function () {
+        statusEl.textContent = msg;
+      }, 40);
+    }
+
+    function fallbackCopy(text) {
+      hidden.value = text;
+      hidden.removeAttribute("aria-hidden");
+      hidden.style.position = "fixed";
+      hidden.style.left = "0";
+      hidden.style.top = "0";
+      hidden.style.width = "2em";
+      hidden.style.height = "2em";
+      hidden.style.opacity = "0.01";
+      hidden.style.clip = "auto";
+      hidden.style.margin = "0";
+      hidden.focus();
+      hidden.select();
+      try { hidden.setSelectionRange(0, text.length); } catch (e) {}
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e2) { ok = false; }
+      hidden.blur();
+      hidden.style.cssText = "";
+      hidden.setAttribute("aria-hidden", "true");
+      return ok;
+    }
+
+    function copyBrief() {
+      var text = box.value;
+      function done() { announce(COPIED); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          fallbackCopy(text);
+          done();
+        });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    }
+
+    document.getElementById("copy-brief").addEventListener("click", copyBrief);
+    document.getElementById("copy-again").addEventListener("click", copyBrief);
+  })();
+  </script>
+</body>
+</html>
